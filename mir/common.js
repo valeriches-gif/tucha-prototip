@@ -27,6 +27,16 @@ const ic=(k,s=22)=>`<svg aria-hidden="true" class="ico ico-${k}" width="${s}" he
 const h=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const asset=(file,alt='',cls='')=>`<img src="assets/${file}" alt="${h(alt)}" class="${cls}">`;
 const station=`<span class="station" aria-label="Станция">Ста<svg aria-hidden="true" viewBox="0 0 44 66"><path fill="#f49216" d="M1 0 21 23 32 15 44 66 23 40 12 49Z"/></svg>ция</span>`;
+function applyBrand(el){
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()){const n=walker.currentNode;if(n.data.includes('СтаNци')&&!n.parentElement.closest('button.wm-island, .wm-details,select,textarea,.record'))nodes.push(n)}
+ for(const node of nodes){
+ const box=document.createElement('span');
+ box.innerHTML=h(node.data).replace(/СтаNци([яиюе])/g,(m,c)=>station.replace('Станция','Станци'+c).replace('>ция</span>','>ци'+c+'</span>').replace('class="station"','class="station inlineBrand"'));
+ node.replaceWith(...box.childNodes)
+ }
+}
 const moscow='Москва, Нижняя Масловка, 5', address='Химки, д. Подолино, Промышленная зона, 2Б';
 const mapURL='https://yandex.ru/maps/org/tucha_stantsiya/205233818458/';
 const mapButton=(c='primary')=>`<a class="btn ${c}" href="${mapURL}" target="_blank" rel="noopener">На карте ${ic('up',19)}</a>`;

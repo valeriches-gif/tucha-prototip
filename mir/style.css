@@ -16,6 +16,7 @@ h2{font-size:var(--heading);line-height:1.12}h3{font-size:clamp(21px,1.8vw,27px)
 p{font-size:17px;color:var(--dim);line-height:1.55;text-wrap:pretty}h3+p,h2+p,h1+p,p+p{margin-top:14px}
 .lead{font-size:clamp(17px,1.48vw,21px);line-height:1.46;max-width:740px}.note,small,dt{font-size:14px;color:#59728a;line-height:1.45}
 .note{margin-top:16px}.station{display:inline-flex;align-items:baseline;line-height:inherit;white-space:nowrap;letter-spacing:-.045em;font-family:Rubik,Arial,sans-serif;font-weight:800}.station svg{height:.82em;position:relative;top:.1em;margin-inline:-.03em;overflow:visible}
+#content .station.inlineBrand,footer .station.inlineBrand,header .station.inlineBrand{font:inherit;letter-spacing:inherit;display:inline-flex}
 .wrap{width:min(92%,1320px);margin-inline:auto}
 .page{min-height:60vh;padding-bottom:var(--gap)}
 .enter{animation:appear .38s cubic-bezier(.15,.6,.23,1) both}

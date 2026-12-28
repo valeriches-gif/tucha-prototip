@@ -80,9 +80,6 @@ document.addEventListener('click',e=>{
   case 'top':window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});break;
   case 'close':modal.close();break;
   case 'search':searchSite();break;
-  case 'next':case 'prev':case 'slide':{
-   slide=key==='slide'?n:(slide+(key==='next'?1:slideData.length-1))%slideData.length;
-   $('#hero').innerHTML=hero();applyBrand($('#hero'));if(e.detail===0)$('#hero button[data-act="'+b.dataset.act+'"]')?.focus();break}
   case 'filter':query[page].cat=x;$$('#filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));$('#results').innerHTML=results(page);break;
   case 'resetfilter':query[page]={q:'',cat:'Все',sort:'std'};render(false);break;
   case 'fav':{
@@ -100,20 +97,19 @@ document.addEventListener('click',e=>{
    if(memory.services.includes(x))memory.services=memory.services.filter(s=>s!==x);else memory.services.push(x);
    b.setAttribute('aria-pressed',memory.services.includes(x));persist();$('#selection').innerHTML=selection();break}
   case 'resetplan':memory.services=[];memory.priority='';persist();render(false);break;
-  case 'collect':form('Сбор заказов из ПВЗ','Адреса ПВЗ и количество посылок','Без кодов получения и данных аккаунта','Например, два небольших заказа в разных пунктах на одной улице');break;
   case 'contact':form('Задать вопрос','Чем можем помочь?');break;
   case 'plan':form('Мой набор услуг','Детали задачи',memory.services.map(k=>titles[k]).join(' + ')+' · '+$('#priority').value);break;
   case 'estimate':form('Расчёт хранения','Что планируете хранить?',memory.units+' палл. × '+memory.days+' сут.');break;
   case 'deal':form(deals[n][1],'Сколько паллет и на какой срок?',deals[n][0]);break;
   case 'request':form('ТУЧА '+titles[x],({pause:'На какой день и час хотите записаться?',wish:'Какую задачу нужно решить?',portal:'Какие товары и сколько?',delivery:'Маршрут, дата, вес и размеры груза',storage:'Что, сколько и на какой срок?',house:'Какие вещи и на какой срок?'})[x]||'Расскажите о задаче',services[x][1],x==='delivery'?'Откуда, куда, когда. Уточните количество мест и погрузку.':'Опишите ваш запрос');break;
-  case 'seller':form('Вопрос продавцу','Что вы хотите уточнить?',getPr(n).name+' · Демо контакта через ТУЧУ','Например, какие цвета есть в наличии?');break;
+  case 'seller':form('Вопрос продавцу','Что вы хотите уточнить?',getPr(n).name+' · Связь через ТУЧУ','Например, какие цвета есть в наличии?');break;
   case 'brandform':brandform();break;
   case 'edit':if(savedForm){openDialog(savedForm.title,'');modal.append(savedForm.form)}break;
   case 'showdraft':previewDraft(memory.drafts[n],true);break;
   case 'saverequest':case 'savedraft':{
    const isDraft=key==='savedraft';if(isDraft){const {name,desc,mode}=draft;memory.drafts.unshift({name,desc,mode})}else memory.requests.unshift(request);
    persist();savedForm=draft=request=null;modal.close();jump('account/'+(isDraft||page==='builder'||page==='price'||part==='business'?'business':'buyer'));toast('Пример сохранён в этом браузере');break}
-  case 'clear':openDialog('Очистить макет?','<p>Из этого браузера будут удалены демозаказы, корзина, выбор услуг, избранное и черновики макета.</p><div class="btns">'+action('clearok','Очистить')+action('close','Отмена','pale','')+'</div>');break;
+  case 'clear':openDialog('Очистить макет?','<p>Из этого браузера будут удалены пробные заказы, корзина, выбор услуг, избранное и черновики макета.</p><div class="btns">'+action('clearok','Очистить')+action('close','Отмена','pale','')+'</div>');break;
   case 'clearok':memory={cart:{},fav:[],services:[],orders:[],drafts:[],requests:[],mode:'simple',units:3,days:30};persist();modal.close();render();break;
  }
 });
@@ -130,7 +126,8 @@ function render(reset=true){
  [page,part,id]=location.hash.slice(1).split('/');
  if(!Object.hasOwn(titles,page))page='home';
  if(page==='product')part=part==='shop'?'shop':'showcase';
- const screens={rays:rayPage,pickup:rayPage,keep:rayPage,home,services:listServices,showcase:()=>catalog('showcase'),shop:()=>catalog('shop'),world:()=>trail('Новый мир')+window.worldView(),builder,about,station:stationPage,product:()=>product(part,id),account:accountPage,cart:()=>cartPage(),checkout:()=>cartPage(true),brand:marketplace,done,price:pricePage,favorites:favs};
+ document.body.dataset.view=page;
+ const screens={home:newHome,services:listServices,showcase:()=>catalog('showcase'),shop:()=>catalog('shop'),world:()=>trail('Новый мир')+window.worldView(),builder,about,station:stationPage,product:()=>product(part,id),account:accountPage,cart:()=>cartPage(),checkout:()=>cartPage(true),brand:marketplace,done,price:pricePage,favorites:favs};
  let html=screens[page]?screens[page]():services[page]?detail(page):infoPage(page);
  renderHeader(page==='product'?part:page);
  $('#content').innerHTML=`<div class="wrap page ${reset?'enter':''} p-${page}">${html}</div>`;

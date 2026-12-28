@@ -24,7 +24,6 @@ const services={
  ['Как принимаем вещи','Покажите содержимое при сдаче. Каждая коробка считается одним местом. Мы её опломбируем и присвоим номер. Поштучный пересчёт можно заказать отдельно в Мастерской.'],
  ['Где будут ваши вещи','До двух недель вещи остаются на СтаNции. На более долгий срок перевозим их в Депо в Подолино. Дополнительные услуги оплачиваются отдельно.']],['station','portal','workshop']],
  pause:['Пауза','Отдых и игры','tucha.webp','Загляните на чашку чая или кофе. В общем зале есть диван, Wi-Fi, зарядка для телефона и игры.','pause.gif',[
- ['Поиграй в GTA 6','Перед визитом уточните у администратора доступность игры и возрастные ограничения.'],
  ['Игра на PlayStation','Запишитесь заранее на час. Если следующий час свободен, можно продолжить. Действуют возрастные ограничения.'],
  ['Что ещё есть','На СтаNции можно посмотреть кино, отдохнуть и поиграть в компьютерные игры.']],['station','wish']],
  wish:['Желаний','Помощь в решении задач','tucha.webp','Нужно найти мастера или разобраться, куда обратиться? Во втором зале ТУЧА СтаNции расскажите администратору, какая помощь вам нужна.','wish.gif',[
@@ -34,7 +33,7 @@ const services={
 };
 const paths={
  showcase:['Витрина','Товары брендов','vitrina.webp','ice'],
- shop:['Лавка','Демо магазина','lavka.webp','peach'],
+ shop:['Лавка','Магазин','lavka.webp','peach'],
  station:[station,'Пространство в Москве','station.png','mint'],
  storage:['Депо','Складские услуги','sklad.webp','lilac'],
  builder:['Архитектура','Конструктор услуг','ostrov.webp','ice'],
@@ -48,38 +47,11 @@ const tile=k=>{
 const tiles=(keys)=>`<div class="tiles">${keys.map(tile).join('')}</div>`;
 const chip=(label,cls='')=>`<span class="kicker ${cls}">${label}</span>`;
 const sidePic=(f,alt='')=>`<div class="sidepic ${f.endsWith('png')||f.endsWith('webp')?'clear':''}">${asset(f,alt)}</div>`;
-const slideData=[
- ['ТУЧА — Мировая Лавка','Построй свой<br>мир с <em>ТУЧЕЙ<svg viewBox="0 0 310 23" preserveAspectRatio="none" aria-hidden="true"><path d="M5 19Q126 -3 305 10Q177 7 5 23Z" fill="#f6971c"/></svg></em>','Храните вещи, продвигайте товары и отправляйте заказы. Выберите одну услугу или соберите своё решение.',btn('services','Выбрать услуги')+btn('world',ic('game',22)+' Новый мир','glass',''),'duo.png','Профессор Тучинский и Туча с посылкой'],
- ['Москва · Нижняя Масловка, 5',`Заходите на<br>${station}`,'Заберите заказ, познакомьтесь с брендами или просто загляните на кофе и партию на PlayStation.',btn('rays','Что есть на СтаNции')+mapButton('glass'),'station.png','Здание СтаNции в мире ТУЧИ'],
- ['ТУЧА Витрина','Покажите товар<br><em>вживую</em>','Привезите образец на СтаNцию. Первые три месяца размещения в зале и на сайте — бесплатно.',btn('brand','Разместить товар')+btn('showcase','На Витрину','glass',''),'vitrina.webp','Витрина брендов'],
- ['ТУЧА Архитектура','Соберите свой<br><em>набор услуг</em>','Ярлыки для новой партии, хранение на складе или доставка покупателям? Объедините всё в одной заявке.',btn('builder','Открыть конструктор'),'team.png','Проводники в мире ТУЧИ']
-];
-let slide=0;
-function hero(){
- const [tag,title,body,ctas,img,alt]=slideData[slide];
- return `<div class="hero slide-${slide}" aria-roledescription="Карусель" aria-label="Знакомство с ТУЧЕЙ">
- <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
- <div class="scene">
- <svg class="orbit" aria-hidden="true" viewBox="0 0 680 500" fill="none"><path d="M52 302C9 284 15 228 74 226C125 224 80 301 47 233C20 175 114 87 283 91S584 222 586 124C587 60 523 95 566 118Q598 133 635 64" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/><g transform="translate(592 34) rotate(-17 40 31)"><path fill="#f59618" d="M0 19 77 0 31 37 21 55 18 32Z"/><path fill="#d6700a" d="M18 32 77 0 29 39 21 55Z"/><path fill="#ffb940" d="M77 0 56 60 25 36Z"/></g></svg>
- ${asset(img,alt,'hero-img')}</div>
- <div class="heroText"><div class="tagline"><span></span>${tag}</div><h1>${title}</h1><p>${body}</p><div class="btns">${ctas}</div></div>
- <div class="slides">${ib('prev','Предыдущий сюжет','left')}${slideData.map((s,i)=>`<button aria-label="${s[0]}" aria-pressed="${slide===i}" data-act="slide:${i}"><i></i></button>`).join('')}${ib('next','Следующий сюжет','right')}</div></div>`
-}
-function home(){
- return `<div id="hero">${hero()}</div>
- <nav aria-label="Основные направления" class="quick">${tiles(['showcase','shop','station','storage'])}</nav>
- <section>${sectionTop('Сейчас на Витрине','showcase','Все товары')}<div class="products featured">${[3,1,5,2].map(n=>card(n,'showcase')).join('')}</div><p class="note">Примеры товаров. Заказ и оплату принимает продавец.</p></section>
- <section class="builder-banner"><div>${chip('ТУЧА Архитектура')}<h2>Что поручить ТУЧЕ?</h2><p>Выберите нужные этапы, от приёмки партии до доставки. Мы соберём их в одну заявку.</p>
- ${btn('builder','Собрать решение','warm')}</div><div class="islands">${['sklad','masterskaya','gruzovik'].map(f=>asset(f+'.webp')).join('')}</div></section>
- <section class="location"><div class="placePhoto">${asset('front.jpg','Витрина и зона отдыха на Нижней Масловке')}</div><div>${chip('Уже открыта')}<h2>ТУЧА ${station}</h2><p>Заберите заказ, посмотрите товары на Витрине или поиграйте на PlayStation. Во втором зале поможем разобраться с вашей задачей.</p>${addressLine()}<div class="btns">${btn('station','Что внутри')}${mapButton('pale')}</div></div></section>
- <section>${sectionTop("Услуги на СтаNции","rays","Открыть отдельно")}${rays()}</section>
- ${storageBand()}${faqBlock()}`
-}
 function addressLine(){return `<div class="location-info"><span>${ic('pin',19)}${moscow}</span><span>${ic('clock',19)}Ежедневно с 8:00 до 23:00</span></div>`}
 function storageBand(){return `<section class="rate"><div>${ic('box',36)}<div><b>от 16,42 ₽</b><div>за паллето-место в сутки с НДС</div></div></div><div><b>Депо в Подолино</b><div>Хранение и обработка товаров</div></div>${btn('price','Рассчитать хранение','white')}</section>`}
 const faqMain=[
  ['Как выбрать услуги?','Начните с задачи. В <a href="#builder">конструкторе</a> можно объединить хранение, упаковку, продвижение и доставку. Если хотите задать вопрос напрямую, <a href="#contacts">свяжитесь с нами</a>.'],
- ['Чем Витрина отличается от Лавки?','На Витрине вы знакомитесь с образцами и покупаете напрямую у бренда. Лавка — будущий маркетплейс. В макете уже можно попробовать собрать корзину и выбрать самовывоз.'],
+ ['Чем Витрина отличается от Лавки?','На Витрине вы знакомитесь с образцами и покупаете напрямую у бренда. <a href="#shop">Лавка</a> — магазин ТУЧИ. Здесь вы собираете корзину и выбираете самовывоз на СтаNции.'],
  ['Куда приезжать за заказом?','За небольшими заказами из Депо можно приехать в Портал на Нижней Масловке, 5. Подайте заявку, согласуйте объём и дождитесь подтверждения.'],
  ['Чем ТУЧА Дом отличается от Хранилища?','Для вещей частных клиентов есть <a href="#house">ТУЧА Дом</a>. Для партий товара с приёмкой и учётом остатков — <a href="#storage">Хранилище в Депо</a>.']
 ];
@@ -99,7 +71,6 @@ function detail(k){
 }
 function stationPage(){
  return trail('СтаNция')+`<div class="split navy"><div>${chip('м. Савёловская')}<h1>ТУЧА ${station}</h1><p class="lead">Наше пространство в Москве. Здесь можно забрать заказ, сдать вещи, познакомиться с товарами и просто сделать паузу.</p>${addressLine()}<div class="btns">${mapButton('warm')}${telLink(true)}</div></div>${sidePic('front.jpg','Общий зал с Витриной и PlayStation')}</div>
- <section>${sectionTop("Что вас интересует?","rays","Облако услуг")}${rays()}</section>
  <section>${sectionTop('В первом зале')}<div class="rooms">${[['showcase','Витрина','Посмотрите товары вживую. Для заказа перейдите по QR-коду к продавцу.','showcase'],['portal','Портал','Заберите небольшой заказ из Депо или передайте поставку.','receive'],['house','Дом','Сдайте вещи на хранение. Первые три месяца бесплатно.','house'],['pause','Пауза','Отдохните с чашкой кофе, забронируйте час на PlayStation.','pause']].map(([key,t,d,img])=>`<a href="#${key}">${asset(img+'.gif')}<div><h3>${t} ${ic('up',19)}</h3><p>${d}</p></div></a>`).join('')}</div></section>
  <section class="split peach"><div>${chip('Во втором зале')}<h2>ТУЧА Желаний</h2><p>Расскажите, что нужно сделать. Если вопрос требует времени, оставьте анкету в лампе. Изучим просьбу и свяжемся с вами.</p><div class="btns">${btn('wish','Как помогаем')}</div></div>${sidePic('wish.gif','Лампа ТУЧА Желаний')}</section>`
 }
@@ -121,5 +92,5 @@ const deals=[
 function infoPage(k){
  if(k==='offers')return trail('Акции')+headerBlock('Спецпредложения','Складские акции действуют до 31 января 2027 года включительно. Выберите одну, они не суммируются.')+`<div class="deals">${deals.map(([title,tag,desc],i)=>`<article class="${['ice','peach','lilac'][i]}"><div>${chip(tag)}<h2>${title}</h2><p>${desc}</p>${action('deal:'+i,'Обсудить условия')}</div>${asset(['sklad','palleta','yaschik'][i]+'.webp')}</article>`).join('')}</div>`;
  if(k==='contacts')return trail('Контакты')+headerBlock('На связи с вами', '', action('contact','Задать вопрос'))+`<div class="duet contacts"><article class="ice"><h2>ТУЧА ${station}</h2>${addressLine()}${telLink(true)}${mapButton()}</article><article class="peach"><h2>ТУЧА Депо</h2><p>${address}</p><p>Визит и машину согласуйте заранее.</p>${telLink()}<a class="btn primary" href="https://yandex.ru/maps/?text=${encodeURIComponent(address)}" target="_blank" rel="noopener">На карте ${ic('up',19)}</a></article></div><section class="line-cta"><h3>Общие вопросы</h3><a href="tel:+78005502383">8 (800) 550-23-83</a><a href="mailto:info@tucha-ml.ru">info@tucha-ml.ru</a></section>`+faqBlock();
- return trail('Вопросы и ответы')+headerBlock('Вопросы и ответы')+faq([...faqMain,['Кто принимает оплату за товар с Витрины?','Оформление заказа, оплату, условия доставки и возврата согласуйте с продавцом. В зале QR-код ведёт на его сайт.'],['Можно ли оформить заказ в Лавке?','Сейчас доступна демонстрация будущей Лавки. В ней можно выбрать товары и увидеть, как будет устроен самовывоз. Оплата и отгрузка отключены.'],['Сколько стоит доставка?','Стоимость Телепорта зависит от маршрута, веса, размеров, количества мест и погрузки. <a href="#delivery">Оставьте запрос на расчёт</a>.'],['Как хранить товар для бизнеса?','Опишите свою партию в заявке. Для первой поставки заранее согласуйте машину, дату и время приезда в Депо. <a href="#price">Посмотреть расчёт</a>.']])+`<div class="line-cta"><h3>Остались вопросы?</h3>${action('contact','Задать вопрос')}</div>`
+ return trail('Вопросы и ответы')+headerBlock('Вопросы и ответы')+faq([...faqMain,['Кто принимает оплату за товар с Витрины?','Оформление заказа, оплату, условия доставки и возврата согласуйте с продавцом. В зале QR-код ведёт на его сайт.'],['Как забрать заказ из Лавки?','Выберите самовывоз при оформлении заказа. После подтверждения готовности приходите в Портал по адресу Москва, Нижняя Масловка, 5.'],['Сколько стоит доставка?','Стоимость Телепорта зависит от маршрута, веса, размеров, количества мест и погрузки. <a href="#delivery">Оставьте запрос на расчёт</a>.'],['Как хранить товар для бизнеса?','Опишите свою партию в заявке. Для первой поставки заранее согласуйте машину, дату и время приезда в Депо. <a href="#price">Посмотреть расчёт</a>.']])+`<div class="line-cta"><h3>Остались вопросы?</h3>${action('contact','Задать вопрос')}</div>`
 }
