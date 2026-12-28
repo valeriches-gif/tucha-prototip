@@ -1,14 +1,28 @@
 "use strict";
 let page='home',part='',id='';
 const choices={storage:['Хранить товар','Приёмка и учёт в Депо','sklad.webp'],workshop:['Подготовить заказы','Пересчёт, маркировка и упаковка','masterskaya.webp'],showcase:['Показать товар','Витрина в зале и на сайте','vitrina.webp'],delivery:['Доставить груз','Платная доставка по адресу','gruzovik.webp'],portal:['Забрать в Москве','Самовывоз небольшого заказа','portal.webp'],house:['Оставить вещи','Хранение для частных клиентов','yaschik.webp']};
+const journeysReady=[
+ ['Поставка на маркетплейс',['storage','workshop','delivery']],
+ ['Из Депо на СтаNцию',['storage','portal']],
+ ['Вещи на хранение',['house']],
+ ['Продвижение товара',['showcase']]
+];
 function builder(){
- return trail('Архитектура','services')+headerBlock('Соберите своё решение','ТУЧА Архитектура объединяет несколько задач в одном обращении. Выберите нужные этапы.',btn('world','На карту','pale','map'))+`<div class="two-col"><div class="choose">${Object.entries(choices).map(([k,[t,desc,f]])=>`<button type="button" aria-pressed="${memory.services.includes(k)}" data-act="choose:${k}">${asset(f)}<strong>${t}</strong><span>${desc}</span><b>${ic('check',16)}</b></button>`).join('')}</div>
- <aside class="summary"><h3>Моё решение</h3><div id="selection">${selection()}</div></aside></div>`
+ return trail('Подбор услуг','services')+headerBlock('Что вы хотите сделать?','Выберите готовый вариант или отметьте услуги по одной. Состав заявки можно менять.')+
+ `<div class="presets" role="group" aria-label="Готовые варианты">${journeysReady.map(([name,keys],i)=>`<button data-act="preset:${i}" aria-pressed="${keys.join()===memory.services.join()}">${name} ${ic('right',16)}</button>`).join('')}</div>
+ <div class="two-col"><div class="choose">${Object.entries(choices).map(([k,[t,desc]])=>`<button type="button" aria-pressed="${memory.services.includes(k)}" data-act="choose:${k}"><strong>${t}</strong><span>${desc}</span><b>${ic('check',16)}</b></button>`).join('')}</div>
+ <aside class="summary"><h3>Ваша заявка</h3><div id="selection" aria-live="polite">${selection()}</div></aside></div>`
+}
+function updateBundle(){
+ persist();
+ $$('.presets button').forEach((el,i)=>el.setAttribute('aria-pressed',journeysReady[i][1].join()===memory.services.join()));
+ $$('.choose button').forEach(el=>el.setAttribute('aria-pressed',String(memory.services.includes(el.dataset.act.split(':')[1]))));
+ $('#selection').innerHTML=selection()
 }
 function selection(){
  const rows=memory.services;
- if(!rows.length)return '<p>Выберите хотя бы одну задачу. Здесь появится ваш набор услуг.</p>';
- return `<div class="route">${rows.map(k=>`<a href="#${k}">${titles[k]} ${ic('up',17)}</a>`).join('')}</div><label>Что для вас важнее?<select id="priority">${['Обсудить со специалистом','Сроки','Стоимость','Удобство получения'].map(t=>`<option ${memory.priority===t?'selected':''}>${t}</option>`).join('')}</select></label>${action('plan','Составить заявку')}${action('resetplan','Сбросить выбор','plain','')}`
+ if(!rows.length)return '<p>Здесь появятся выбранные услуги. Откройте любую из них, чтобы узнать условия.</p>';
+ return `<div class="route">${rows.map(k=>`<a href="#${k}">ТУЧА ${titles[k]} ${ic('up',17)}</a>`).join('')}</div><label>Что для вас важнее?<select id="priority">${['Обсудить со специалистом','Сроки','Стоимость','Удобство получения'].map(t=>`<option ${memory.priority===t?'selected':''}>${t}</option>`).join('')}</select></label>${action('plan','Составить заявку')}${action('resetplan','Сбросить выбор','plain','')}`
 }
 function calc(){return `<b>от ${(memory.days*memory.units*16.42).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})} ₽</b><p>${num(memory.units)} палл. × ${memory.days} сут. × 16,42 ₽</p>`}
 function pricePage(){return trail('Стоимость хранения','storage')+headerBlock('Стоимость хранения','От 16,42 ₽ за паллето-место в сутки с НДС. Предварительный расчёт по базовой ставке из макета сайта.')+
@@ -80,6 +94,9 @@ document.addEventListener('click',e=>{
   case 'top':window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});break;
   case 'close':modal.close();break;
   case 'search':searchSite();break;
+  case 'next':case 'prev':case 'slide':{
+   slide=key==='slide'?n:(slide+(key==='next'?1:slideData.length-1))%slideData.length;
+   $('#hero').innerHTML=hero();applyBrand($('#hero'));if(e.detail===0)$('#hero button[data-act="'+b.dataset.act+'"]')?.focus();break}
   case 'filter':query[page].cat=x;$$('#filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));$('#results').innerHTML=results(page);break;
   case 'resetfilter':query[page]={q:'',cat:'Все',sort:'std'};render(false);break;
   case 'fav':{
@@ -93,9 +110,10 @@ document.addEventListener('click',e=>{
   case 'finish':{
    if(!countCart())break;memory.orders.unshift({id:1001+memory.orders.length,items:cartRows().map(p=>({id:p.id,n:p.n})),sum:total()});memory.cart={};persist();jump('done');break}
   case 'replay':memory.orders[n].items.forEach(p=>addToCart(p.id,p.n));jump('cart');break;
+  case 'preset':memory.services=[...journeysReady[n][1]];updateBundle();break;
   case 'choose':{
    if(memory.services.includes(x))memory.services=memory.services.filter(s=>s!==x);else memory.services.push(x);
-   b.setAttribute('aria-pressed',memory.services.includes(x));persist();$('#selection').innerHTML=selection();break}
+   updateBundle();break}
   case 'resetplan':memory.services=[];memory.priority='';persist();render(false);break;
   case 'contact':form('Задать вопрос','Чем можем помочь?');break;
   case 'plan':form('Мой набор услуг','Детали задачи',memory.services.map(k=>titles[k]).join(' + ')+' · '+$('#priority').value);break;
@@ -127,7 +145,12 @@ function render(reset=true){
  if(!Object.hasOwn(titles,page))page='home';
  if(page==='product')part=part==='shop'?'shop':'showcase';
  document.body.dataset.view=page;
- const screens={home:newHome,services:listServices,showcase:()=>catalog('showcase'),shop:()=>catalog('shop'),world:()=>trail('Новый мир')+window.worldView(),builder,about,station:stationPage,product:()=>product(part,id),account:accountPage,cart:()=>cartPage(),checkout:()=>cartPage(true),brand:marketplace,done,price:pricePage,favorites:favs};
+ delete document.body.dataset.cover;
+ if(page==='guide')document.body.dataset.cover='map';
+ if(page==='home'&&reset)slide=0;
+ if(page==='station')document.body.dataset.cover='station';
+ $('meta[name=theme-color]').content=document.body.dataset.cover?'#102844':'#ffffff';
+ const screens={home:introPage,guide:guidePage,services:listServices,showcase:()=>catalog('showcase'),shop:()=>catalog('shop'),world:()=>trail('Новый мир')+window.worldView(),builder,about,station:stationPage,product:()=>product(part,id),account:accountPage,cart:()=>cartPage(),checkout:()=>cartPage(true),brand:marketplace,done,price:pricePage,favorites:favs};
  let html=screens[page]?screens[page]():services[page]?detail(page):infoPage(page);
  renderHeader(page==='product'?part:page);
  $('#content').innerHTML=`<div class="wrap page ${reset?'enter':''} p-${page}">${html}</div>`;

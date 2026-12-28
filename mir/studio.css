@@ -1,0 +1,83 @@
+body:where(:not([data-view=home])){--ink:#102843;--orange:#ee7419;--blue:#123c61;--dim:#3f566b;--line:#dbe4ea;--rad:12px;--soot:var(--ink);--ease:cubic-bezier(.16,.83,.26,1)}
+body:where(:not([data-view=home])){letter-spacing:-.016em}
+:where(body:not([data-view=home])) h1,:where(body:not([data-view=home])) h2,:where(body:not([data-view=home])) h3,:where(body:not([data-view=home])) .tile strong,:where(body:not([data-view=home])) .rate b,:where(body:not([data-view=home])) .summary #calc>b,:where(body:not([data-view=home])) .cartRow>strong,:where(body:not([data-view=home])) .buyRow strong,:where(body:not([data-view=home])) .story-line strong{font-family:Golos,Arial,sans-serif;font-weight:700;letter-spacing:-.05em}
+:where(body:not([data-view=home])) #header .bar{border-bottom:1px solid var(--line);height:92px}
+:where(body:not([data-view=home])) .bar .logo img{width:60px;height:68px}
+:where(body:not([data-view=home])) .navToggle{border-radius:0;background:none;color:var(--ink);padding-inline:0;gap:7px}
+:where(body:not([data-view=home])) .navToggle .ico-grid{display:none}
+:where(body:not([data-view=home])) .navToggle:hover,:where(body:not([data-view=home])) .navToggle[aria-expanded=true]{background:none;color:#075b97}
+:where(body:not([data-view=home])) .desktop a,:where(body:not([data-view=home])) .profile,:where(body:not([data-view=home])) .navToggle{letter-spacing:-.02em}
+:where(body:not([data-view=home])) .bar .logo{margin-right:clamp(0px,1vw,22px)}
+:where(body:not([data-view=home])) .bar .actions .profile{background:var(--ink);border-radius:7px}
+:where(body:not([data-view=home])) .bar .actions .profile:hover{box-shadow:none;background:#19466d}
+:where(body:not([data-view=home])) .actions .ico{stroke-width:1.55}
+.p-home.enter{animation:none}
+@keyframes edNew{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:where(body:not([data-view=home])) .btn{border-radius:7px;letter-spacing:-.016em}
+.btn:hover,.profile:hover{box-shadow:none;transform:none}
+:where(body:not([data-view=home])) .btn.blackink,:where(body:not([data-view=home])) .btn.citymain,:where(body:not([data-view=home])) .btn.primary{background:var(--ink);color:white}
+.btn.blackink,.btn.citymain{gap:26px;padding-inline:24px}
+:where(body:not([data-view=home])) .btn.blackink:hover,:where(body:not([data-view=home])) .btn.citymain:hover,:where(body:not([data-view=home])) .btn.primary:hover{background:#1b456c}
+.btn.blackink svg{transition:transform .35s var(--ease)}
+.btn.blackink:hover svg{transform:translate(3px,-3px)}
+.quiet{font-size:16px;font-weight:700;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:14px}
+.quiet:hover{color:#235489}
+.gallery-head>div>a,.story-line .link{color:var(--ink)}
+.gallery-head>div>a svg,.story-line .link svg{color:var(--orange)}
+.interior>img,.story-shot img,.still-item img{border-radius:9px}
+.still-item b,.road-stops [aria-pressed=true] small{color:var(--ink)}
+.road-stops button{font-weight:400}
+.road-stops [aria-pressed=true]{font-weight:700}
+.road-stops button:hover{color:var(--ink)}
+.road-stops [aria-pressed=true] small{color:#b74908}
+.meet-guide a{display:flex;gap:5%;align-items:center;padding:1% 4% 0;background:#f0f7fb;border-radius:10px}
+.meet-guide img{width:23%}
+.meet-guide h2{margin-block:8px 18px;font-size:clamp(24px,3vw,48px)}
+.meet-guide svg{margin-left:auto}
+.meet-guide a:hover{background:#e8f4fc}
+:where(body:not([data-view=home])) .page:not(.p-world) .split,:where(body:not([data-view=home])) .pad,:where(body:not([data-view=home])) .line-cta,:where(body:not([data-view=home])) .steps article,:where(body:not([data-view=home])) .rooms article,:where(body:not([data-view=home])) .room,:where(body:not([data-view=home])) .rate,:where(body:not([data-view=home])) .tile,:where(body:not([data-view=home])) .summary,:where(body:not([data-view=home])) .line-card,:where(body:not([data-view=home])) dialog{border-radius:12px}
+:where(body:not([data-view=home])) .tiles .tile{background:#f1f6fa}
+:where(body:not([data-view=home])) .tiles .tile:hover{background:#e8f1f7;box-shadow:none}
+:where(body:not([data-view=home])) .tiles .tile img{filter:none}
+:where(body:not([data-view=home])) .page .headrow h1{letter-spacing:-.055em}
+@media(min-width:1000px){:where(body:not([data-view=home])) .bar .desktop a,:where(body:not([data-view=home])) .bar .navToggle{font-weight:400;font-size:17px}:where(body:not([data-view=home])) .bar .navToggle,:where(body:not([data-view=home])) .bar .desktop a[aria-current]{font-weight:700}:where(body:not([data-view=home])) .bar .desktop a[aria-current]{color:#102843;box-shadow:0 2px var(--orange)}}
+@media(max-width:1110px){:where(body:not([data-view=home])) .bar .desktop a,:where(body:not([data-view=home])) .bar .navToggle{font-size:15px}:where(body:not([data-view=home])) .bar .actions{gap:0}:where(body:not([data-view=home])) .bar .logo{margin-right:0}}
+@media(max-width:970px){:where(body:not([data-view=home])) .bar .logo img{width:52px;height:60px}:where(body:not([data-view=home])) #header .bar{height:80px}}
+@media(max-width:760px){
+:where(body:not([data-view=home])) #header .bar{height:72px}:where(body:not([data-view=home])) .bar .logo img{width:48px;height:56px}
+ .meet-guide a{padding:15px 3%;gap:3%}
+ .meet-guide small{font-size:12px}.meet-guide h2{font-size:clamp(17px,5vw,24px);margin-block:5px}
+ .meet-guide svg{width:22px;height:22px}
+ .meet-guide img{width:26%}
+ .road-stops button{font-size:clamp(14px,3.8vw,19px)}
+ .still-controls .citymain{gap:5px}
+}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.presets button{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border-radius:6px;letter-spacing:-.02em;background:#f1f5f8;font-size:15px}
+.presets button:hover{background:#e8eff6}
+.presets button[aria-pressed=true]{background:var(--ink);color:white}
+.p-builder .choose{display:block}
+.p-builder .choose>button{display:grid;grid-template-columns:30px 1fr 1.18fr;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:24px 12px;gap:16px}
+.p-builder .choose>button:first-child{border-top:1px solid var(--line)}
+.p-builder .choose b{grid-area:1/1;position:static;width:23px;height:23px;border-radius:6px}
+.p-builder .choose strong{letter-spacing:-.032em}
+.p-builder .choose>button[aria-pressed=true]{background:#f4f9fd}
+.p-builder .summary{border-radius:10px;background:#eff5fa}
+.p-builder .route a{justify-content:flex-start;gap:12px}
+.p-builder .route a:before{content:'';border-radius:50%;height:8px;width:8px;background:var(--orange)}
+.p-builder .route svg{margin-left:auto}
+.p-builder .route{animation:edNew .34s var(--ease)}
+@media(max-width:1050px){
+ .p-builder .choose>button{grid-template-columns:24px 1fr;gap:4px 14px;padding:16px 10px}
+ .p-builder .choose b{grid-row:1/3}.p-builder .choose span{grid-column:2}
+}
+@media(max-width:760px){
+ .presets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:17px}
+ .presets button{padding:9px 10px;font-size:14px;text-align:left;display:block}
+ .presets button>.ico{display:none}
+ .p-builder .headrow{margin-bottom:20px}
+ .p-builder .choose strong{font-size:17px}
+ .p-builder .choose span{font-size:14px}
+ .p-builder .two-col{gap:16px}
+ .p-builder .summary{padding:20px}
+}

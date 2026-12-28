@@ -104,11 +104,11 @@ function showcaseHeader(){
  <div class="btns">${btn('brand','Разместить товар','warm')+btn('station','Где посмотреть','plain','pin')}</div></div>
  ${asset('display.jpg','Образцы керамики и деревянных досок на полках Витрины')}
  </div>
- <a href="#shop" class="toShop"><span>Хотите купить товар?</span><strong>Перейти в ТУЧА Лавку ${ic('right',27)}</strong></a>`
+ <a href="#shop" class="toShop"><span>Магазин ТУЧИ</span><strong>Перейти в ТУЧА Лавку ${ic('right',27)}</strong></a>`
 }
 function catalog(mode){
  const buy=mode==='shop',q=query[mode];
- return trail(titles[mode])+(buy?shopHeader():showcaseHeader())+`
+ return (buy?collectionHero():trail(titles[mode])+showcaseHeader())+`
  <div class="catalogBar"><h2>${buy?'Все товары':'Образцы на Витрине'}</h2><div class="filters"><label class="find">${ic('search',20)}<input type="search" value="${h(q.q)}" id="find" placeholder="Поиск товаров" aria-label="Поиск товаров"></label>
  <select id="sort" aria-label="Сортировка">${[['std','По умолчанию'],['az','По названию'],...(buy?[['asc','Сначала дешевле'],['desc','Сначала дороже']]:[])].map(([v,n])=>`<option value="${v}" ${q.sort===v?'selected':''}>${n}</option>`).join('')}</select></div></div>
  <div class="pills" id="filters">${categories.map(c=>`<button type="button" data-act="filter:${c}" aria-pressed="${q.cat===c}">${c}</button>`).join('')}</div>
@@ -127,7 +127,7 @@ function results(mode){
 function product(mode,id){
  const p=getPr(id),buy=mode==='shop';
  return trail(p.name,mode)+`<div class="detail"><div class="product-img">${asset(p.img,p.name)}${heart(p,mode)}</div><div>${chip((buy?'Лавка':'Витрина')+' · '+p.cat)}<h1>${p.name}</h1><p>${p.desc}</p><dl>${[['Материал',p.material],['В комплекте',p.qty],[p.id===1?'Объём':'Размер',p.size]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
- ${buy?`<h2>${rub(p.price)}</h2>${shopActions(p)}<p class="note">Самовывоз в Портале на Нижней Масловке, 5. <a class="shopCartLink" href="#cart">Открыть корзину</a></p>`:`<p><b>Цена и наличие у продавца.</b> В зале отсканируйте QR-код на образце, чтобы перейти на сайт бренда. Заказ и оплату принимает продавец.</p><div class="btns">${action('seller:'+p.id,'Связаться с продавцом')+btn('product/shop/'+p.id,'Посмотреть в Лавке','pale','cart')}</div>`}</div></div>
+ ${buy?`<h2>${rub(p.price)}</h2>${shopActions(p)}<p class="note">Самовывоз в Портале на Нижней Масловке, 5. <a class="shopCartLink" href="#cart">Открыть корзину</a></p>`:`<p><b>Цена и наличие у продавца.</b> В зале отсканируйте QR-код на образце, чтобы перейти на сайт бренда. Заказ и оплату принимает продавец.</p><div class="btns">${action('seller:'+p.id,'Связаться с продавцом')+btn('help','Как купить','pale','right')}</div>`}</div></div>
  <section>${sectionTop('Ещё товары',mode,'К каталогу')}<div class="products featured">${products.filter(o=>o.id!==p.id).slice(0,4).map(o=>card(o.id,mode)).join('')}</div></section>`
 }
 function favs(){

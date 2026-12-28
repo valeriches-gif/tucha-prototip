@@ -1,0 +1,107 @@
+body[data-view=shop] #header{background:#faf9f5;color:#172a38}
+body[data-view=shop] #header .bar{border-bottom:1px solid #2224;height:92px}
+body[data-view=shop] #header .logo img{width:56px;height:65px}
+body[data-view=shop] #header .profile{border:1px solid #1e32444d;background:none;color:inherit;font-weight:400;border-radius:32px}
+body[data-view=shop] #header .navToggle{background:none;color:inherit;padding:0;gap:7px}
+body[data-view=shop] #header .navToggle .ico-grid{display:none}
+body[data-view=shop] #header :is(.desktop a,.navToggle){font-weight:400;font-size:clamp(15px,1.35vw,17px)}
+body[data-view=shop] #header .desktop a[aria-current]{color:inherit;box-shadow:0 2px #f27325}
+body[data-view=shop] #header .ico{stroke-width:1.55}
+tucha-collection{
+ display:block;
+ background:#faf9f5;
+ color:#172a38;
+ font:400 16px/1.48 Golos,Arial,sans-serif;
+ letter-spacing:-.018em;
+ box-shadow:0 0 0 100vmax #faf9f5;
+ clip-path:inset(0 -100vmax)
+}
+tucha-collection :where(.tc-caption,.tc-intro,.tc-all,.tc-row,.tc-count,.tc-categories,.tc-arrows,.tc-eyebrow,.tc-card a,.tc-card>div){display:flex;align-items:center}
+tucha-collection .tc-caption{align-items:flex-end;justify-content:space-between;padding:42px 0 34px}
+tucha-collection .tc-eyebrow{gap:10px;font-size:15px;letter-spacing:.015em}
+tucha-collection .tc-eyebrow::before{content:"";background:#ff7200;border-radius:50%;height:9px;width:9px}
+tucha-collection .tc-caption .tc-title{
+ color:inherit;
+ font:400 min(8.6vw,124px)/.98 Golos,Arial,sans-serif;
+ letter-spacing:-.065em;
+ margin:12px 0 0 -7px;
+ white-space:nowrap
+}
+tucha-collection .tc-intro{align-items:flex-end;gap:clamp(22px,3.8vw,55px);margin-bottom:8px}
+tucha-collection .tc-intro p{width:268px;font-size:17px;color:#374958;line-height:1.42;letter-spacing:-.018em;text-wrap:wrap}
+tucha-collection .tc-all{gap:25px;padding:17px 26px;background:#1a2e3c;color:white;border-radius:65px;font-size:17px;white-space:nowrap}
+tucha-collection .tc-all:hover{background:#2c4d63}
+tucha-collection .tc-all svg{width:21px;height:21px}
+tucha-collection .tc-scene{
+ height:clamp(max(270px,25vw),54svh,64vw);
+ width:var(--tc-width,100%);
+ position:relative;
+ margin-inline:calc((100% - var(--tc-width,100%))/2);
+ overflow:hidden;
+ background:#d2d7da;
+ touch-action:pan-y pinch-zoom
+}
+tucha-collection .tc-scene>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%;pointer-events:none}
+tucha-collection .tc-pin{position:absolute;width:0;height:0}
+tucha-collection .tc-pin:has(.tc-card){z-index:1}
+tucha-collection .tc-point{position:absolute;inset:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+tucha-collection .tc-point::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid white;background:#fff2;box-shadow:0 2px 6px #0001;transition:transform .23s}
+tucha-collection .tc-point::after{content:"";width:12px;height:12px;background:white;border-radius:50%}
+tucha-collection .tc-point:hover::before{transform:scale(1.14)}
+tucha-collection .tc-card{
+ position:absolute;
+ bottom:32px;
+ background:#fffef9fa;
+ backdrop-filter:blur(12px);
+ transform:translateX(calc(-50% + var(--tc-shift,0px)));
+ padding:10px 15px 6px;
+ font-size:16px;
+ border-radius:9px;
+ width:210px;
+ box-shadow:0 5px 25px #23232414
+}
+tucha-collection .tc-card::before{content:"";position:absolute;left:calc(50% - 6px - var(--tc-shift,0px));bottom:-6px;background:#fffef9;transform:rotate(45deg);width:12px;height:12px}
+tucha-collection .tc-card.tc-below{top:32px;bottom:auto}
+tucha-collection .tc-card.tc-below::before{top:-6px}
+tucha-collection .tc-card a{justify-content:space-between;font-weight:700;line-height:1.2;min-height:32px;gap:3px;letter-spacing:-.03em}
+tucha-collection .tc-card>div{justify-content:space-between;font-size:15px}
+tucha-collection .tc-card button{min-height:33px;font-size:13px;font-weight:700;color:#254d69}
+tucha-collection .tc-card :is(a,button):hover{text-decoration:underline;text-underline-offset:3px}
+tucha-collection .tc-row{justify-content:space-between;padding:20px 0}
+tucha-collection .tc-count{gap:16px;font-variant-numeric:tabular-nums}
+tucha-collection .tc-count i{display:block;width:120px;height:2px;background:#20283b30}
+tucha-collection .tc-count i::before{content:"";display:block;width:100%;height:100%;background:#20283b;transform-origin:left;transform:scaleX(var(--tc-progress));transition:transform .3s ease}
+tucha-collection .tc-categories{gap:16px}
+tucha-collection .tc-categories button{min-height:44px;letter-spacing:inherit}
+tucha-collection .tc-categories button:hover{color:#ae4500}
+tucha-collection .tc-arrows{gap:20px;margin-right:-5px}
+tucha-collection .tc-arrows button{width:44px;height:44px;display:grid;place-items:center}
+tucha-collection .tc-arrows button:first-child svg{transform:rotate(180deg)}
+tucha-collection .tc-arrows button:hover{color:#c14e00}
+@media(min-width:761px) and (max-width:1160px){
+ tucha-collection .tc-intro{gap:14px}
+ tucha-collection .tc-intro p{font-size:clamp(14px,1.45vw,16px);width:23vw}
+ tucha-collection .tc-all{font-size:15px;padding:14px 17px;gap:10px}
+ tucha-collection .tc-caption .tc-title{font-size:8vw}
+}
+@media(max-width:760px){
+ body[data-view=shop] #header .bar{height:73px}
+ body[data-view=shop] #header .bar .logo img{height:55px;width:48px}
+ tucha-collection .tc-caption{flex-direction:column;align-items:flex-start;padding:24px 0;gap:17px}
+ tucha-collection .tc-caption .tc-title{font-size:15.5vw;margin:10px 0 0 -3px}
+ tucha-collection .tc-eyebrow{font-size:13px}
+ tucha-collection .tc-intro{gap:16px;margin:0;align-items:center;width:100%;justify-content:space-between}
+ tucha-collection .tc-intro p{font-size:14px;max-width:215px;width:auto}
+ tucha-collection .tc-all{font-size:13px;padding:12px 13px;gap:6px}
+ tucha-collection .tc-all svg{width:16px;height:16px}
+ tucha-collection .tc-scene{height:clamp(260px,54svh,540px)}
+ tucha-collection .tc-card{font-size:14px;width:172px;padding:6px 12px 4px}
+ tucha-collection .tc-card>div{font-size:14px}
+ tucha-collection .tc-card button{font-size:12px}
+ tucha-collection .tc-categories{display:none}
+ tucha-collection .tc-count i{width:min(120px,26vw)}
+}
+@media(prefers-reduced-motion:no-preference){
+ tucha-collection .tc-scene>img{transition:object-position .42s cubic-bezier(.22,.7,.25,1)}
+ tucha-collection .tc-pin{transition:left .42s cubic-bezier(.22,.7,.25,1)}
+}

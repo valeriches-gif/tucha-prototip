@@ -33,7 +33,7 @@ function applyBrand(el){
  while(walker.nextNode()){const n=walker.currentNode;if(n.data.includes('СтаNци')&&!n.parentElement.closest('button.wm-island, .wm-details,select,textarea,.record'))nodes.push(n)}
  for(const node of nodes){
  const box=document.createElement('span');
- box.innerHTML=h(node.data).replace(/СтаNци([яиюе])/g,(m,c)=>station.replace('Станция','Станци'+c).replace('>ция</span>','>ци'+c+'</span>').replace('class="station"','class="station inlineBrand"'));
+ box.innerHTML=h(node.data).replace(/СтаNци([яиюе])([.,!?)…]*)/g,(m,c,mark)=>station.replace('Станция','Станци'+c).replace('>ция</span>','>ци'+c+mark+'</span>').replace('class="station"','class="station inlineBrand"'));
  node.replaceWith(...box.childNodes)
  }
 }
@@ -48,7 +48,7 @@ const headerBlock=(t,desc='',cta='')=>`<div class="headrow"><div><h1>${t}</h1>${
 const sectionTop=(t,to='',label='Все услуги')=>`<div class="section-top"><h2>${t}</h2>${to?`<a href="#${to}" class="link">${label} ${ic('right',19)}</a>`:''}</div>`;
 const faq=rows=>`<div class="faq">${rows.map(([t,p])=>`<details><summary>${t}${ic('plus')}</summary><p>${p}</p></details>`).join('')}</div>`;
 const num=n=>Number(n).toLocaleString('ru-RU'), rub=n=>num(n)+' ₽';
-const titles={home:'ТУЧА — Мировая Лавка', services:'Услуги',showcase:'Витрина',shop:'Лавка',station:'СтаNция',storage:'Депо',house:'Дом',workshop:'Мастерская',delivery:'Телепорт',portal:'Портал',pause:'Пауза',wish:'Желаний',border:'Рубеж', offers:'Акции',world:'Новый мир',builder:'Архитектура',about:'О ТУЧЕ',contacts:'Контакты',brand:'Размещение товара',product:'Карточка товара',cart:'Корзина',checkout:'Оформление заказа',done:'Заказ в Лавке',account:'Личный кабинет',favorites:'Избранное',help:'Вопросы и ответы',price:'Стоимость хранения'};
+const titles={guide:'Подбор по задаче',home:'ТУЧА — Мировая Лавка', services:'Услуги',showcase:'Витрина',shop:'Лавка',station:'СтаNция',storage:'Депо',house:'Дом',workshop:'Мастерская',delivery:'Телепорт',portal:'Портал',pause:'Пауза',wish:'Желаний',border:'Рубеж', offers:'Акции',world:'Новый мир',builder:'Архитектура',about:'О ТУЧЕ',contacts:'Контакты',brand:'Размещение товара',product:'Карточка товара',cart:'Корзина',checkout:'Оформление заказа',done:'Заказ в Лавке',account:'Личный кабинет',favorites:'Избранное',help:'Вопросы и ответы',price:'Стоимость хранения'};
 const saveKey='tucha.site.preview.28-12.v1';
 let memory={cart:{},fav:[],services:[],orders:[],drafts:[],requests:[],mode:'simple',units:3,days:30};
 try{Object.assign(memory,JSON.parse(localStorage.getItem(saveKey)||'{}'))}catch{}
@@ -62,13 +62,13 @@ function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('vi
 const phone=(st=false)=>st?'tel:+79995544838':'tel:+79296340988';
 const phoneText=(st=false)=>st?'+7 (999) 554-48-38':'+7 (929) 634-09-88';
 const telLink=(st=false)=>`<a class="ph" href="${phone(st)}">${phoneText(st)}</a>`;
-const logo=`<a href="#home" class="logo" aria-label="ТУЧА Мировая Лавка — главная">${asset('logo.png','ТУЧА Мировая Лавка')}</a>`;
+const logo=()=>`<a href="#home" class="logo" aria-label="ТУЧА Мировая Лавка — главная">${asset(document.body.dataset.cover?'wlogo.svg':'logo.png','ТУЧА Мировая Лавка')}</a>`;
 const navItems=[['showcase','Витрина'],['shop','Лавка'],['station',station],['offers','Акции'],['contacts','Контакты']];
-const menuGroups=[['Для бизнеса',['storage','workshop','delivery','border','price']],['На СтаNции',['station','portal','house','pause','wish']],['Товары',['showcase','brand','shop']],['Мир ТУЧИ',['about','builder','world','help']]];
+const menuGroups=[['Для бизнеса',['storage','workshop','delivery','border','price']],['На СтаNции',['station','portal','house','pause','wish']],['Товары',['showcase','brand','shop']],['Мир ТУЧИ',['guide','about','builder','world','help']]];
 const names={storage:'Хранение в Депо',workshop:'Упаковка и сборка',delivery:'Доставка',border:'Таможенные услуги',price:'Стоимость хранения',house:'Хранение вещей',pause:'Отдых и игры',portal:'Получение заказов',station:station,wish:'Помощь в решении задач',builder:'Собрать услуги',brand:'Разместить товар',showcase:'ТУЧА Витрина',shop:'ТУЧА Лавка',world:'Карта мира ТУЧИ'};
 const menuCols=()=>menuGroups.map(([t,g])=>`<div><strong>${t.replace('СтаNция',station)}</strong>${g.map(k=>`<a href="#${k}">${names[k]||titles[k]}</a>`).join('')}</div>`).join('');
 function renderHeader(key){
- $('#header').innerHTML=`<div class="wrap bar">${logo}
+ $('#header').innerHTML=`<div class="wrap bar">${logo()}
  <button type="button" data-act="menu" class="navToggle" aria-expanded="false" aria-controls="mega">${ic('grid',19)}<span>Услуги</span>${ic('down',15)}</button>
  <nav class="desktop">${navItems.map(([k,t])=>`<a ${k===key?'aria-current="page"':''} href="#${k}">${t}</a>`).join('')}</nav>
  <div class="actions">${ib('search','Поиск по сайту','search','bare')}
