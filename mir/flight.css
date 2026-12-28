@@ -1,0 +1,79 @@
+body[data-view=home],body[data-view=home] #content{overflow-x:clip}
+body[data-view=home]:has(.flight-home) #header{background:transparent}
+body[data-view=home]:has(.flight-home) #header .navToggle{background:#ffffffa8}
+body[data-view=home]:has(.flight-home) .bar{border-bottom:1px solid #163b6614}
+.flight-home{position:relative;display:flex;align-items:center;height:clamp(544px,45.5vw,715px);padding-bottom:32px;isolation:isolate}
+.airfield{position:absolute;inset:-120px calc((100% - 100vw)/2) 0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,#74c7ff 1%,#a7defe 32%,#d1eeff 61%,#eef9ff 94%)}
+.airfield:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#f7fcff 0%,#ebf8ffb8 34%,#f0fcff00 60%),linear-gradient(180deg,#f7fcffbd 0%,transparent 35%,transparent 67%,white 100%)}
+.sky-route{position:absolute;height:100%;width:100%;inset:0;pointer-events:none}
+.cumulus{position:absolute;width:37%;aspect-ratio:3/1;filter:blur(1.7px);opacity:.83;background:radial-gradient(ellipse 20% 39% at 20% 81%,white 0%,#f7fcff 80%,transparent 85%),radial-gradient(ellipse 19% 44% at 45% 60%,#ebf9ff 0%,white 83%,transparent 86%),radial-gradient(ellipse 16% 39% at 66% 73%,#f5faff 0%,white 88%,transparent 90%),radial-gradient(ellipse 47% 25% at 56% 89%,white 0%,white 74%,transparent 92%);mask-image:linear-gradient(0deg,transparent 0%,#000 85%)}
+.c1{top:14%;right:-18%;transform:rotate(-9deg)}
+.c2{bottom:-2%;right:-13%;width:64%;opacity:.94}
+.c3{width:26%;left:34%;top:9%;opacity:.46;filter:blur(4px)}
+.aircopy{width:51%;padding-left:1.75%;position:relative;z-index:2;pointer-events:none}
+.aircopy h1{font-size:clamp(47px,5.75vw,94px);line-height:1.015;letter-spacing:-.043em;font-weight:800;color:#14375b;white-space:nowrap}
+.aircopy h1 span{color:#fc8214;display:inline-block}
+.aircopy p{font-size:clamp(18px,1.42vw,22px);line-height:1.48;max-width:25em;width:92%;color:#325477;letter-spacing:-.014em;margin:28px 0 0}
+.flylinks{display:flex;align-items:center;gap:25px;margin-top:35px;pointer-events:all}
+.flylinks .btn{min-height:60px;background:#103967;padding-inline:26px;gap:21px}
+.flylinks .btn:hover{background:#0354a9}
+.to-world{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#123963}
+.world-faces{display:grid;place-items:start center;flex:none;width:44px;height:44px;border-radius:99px;background:white;overflow:hidden;position:relative}
+.world-faces img{width:110%;height:auto;max-width:none;transform:scale(1.35) translateY(18%);transform-origin:43% 50%}
+.to-world:hover{color:#0361c6}
+.flight-home .slides{bottom:29px;left:1.75%;z-index:2}
+.flight-home .slides .round{border:1px solid #245e8c28;background:transparent}
+.flight-home .slides .round:hover{background:white}
+tucha-flight{display:block;position:absolute;inset:0 -1% 0 auto;width:55%;pointer-events:none}
+.air-model{position:absolute;inset:-5% 0 1%;touch-action:pan-y pinch-zoom;cursor:grab;pointer-events:all}
+.air-model.held{cursor:grabbing}
+.air-model canvas,.air-poster{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain}
+tucha-flight.live .air-poster{visibility:hidden}
+.air-buttons{position:absolute;right:4%;bottom:27px;align-items:center;display:none;gap:9px;pointer-events:all}
+.live .air-buttons{display:flex}
+.air-buttons button{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:40px;border-radius:80px;color:#234c75;background:#ffffffa6;border:1px solid #245e8c28;font-size:14px;font-weight:700}
+.air-buttons button:hover{background:#fff;color:#0058b0}
+.air-buttons .turn{padding:0 15px 0 11px}
+.flypause{width:40px}
+.flypause[aria-pressed=false] .pl,.flypause[aria-pressed=true] .pp{display:none}
+body:has(.flight-home) .quick{margin-top:14px}
+.flight-home+.quick{margin-top:10px}
+@media(min-width:761px) and (max-width:1080px){
+ .flight-home{height:clamp(470px,52vw,535px)}
+ .aircopy{padding-left:0}.aircopy p{font-size:17px}
+ .flylinks{gap:15px}.flylinks .btn{font-size:14px;min-height:49px;gap:10px;padding:12px 17px}
+ .to-world{font-size:14px}.world-faces{width:34px;height:34px}
+ .air-model{inset:-3% -5% 0}
+ .flight-home .slides{left:0}
+}
+@media(max-width:760px){
+ .flight-home{height:auto;display:flex;flex-direction:column;align-items:center;justify-content:start;padding:0}
+ .airfield{background:radial-gradient(ellipse at 63% 62%,#8dd0ff,#d3f0ff 47%,#f0faff 81%)}
+ .airfield:before{background:linear-gradient(180deg,#effaff 14%,#effaff44 49%,transparent 69%,white 99%)}
+ .sky-route{height:61%;width:170%;inset:auto 0 9% -56%}
+ .c1{top:41%;width:58%}.c2{width:103%;bottom:7%;right:-43%}.c3{top:52%;left:-17%;width:52%}
+ .aircopy{padding:31px 0 0;text-align:center;width:100%}
+ .aircopy h1{font-size:clamp(32px,10.4vw,63px);line-height:1.035;letter-spacing:-.037em}
+ .aircopy p{font-size:clamp(15px,3.8vw,18px);max-width:417px;width:97%;margin:16px auto 0;line-height:1.4;text-wrap:pretty}
+ .flylinks{justify-content:center;gap:15px;margin-top:19px}
+ .flylinks .btn{padding:10px 15px;gap:8px;font-size:14px;min-height:46px}
+ .world-faces{width:33px;height:33px}.to-world{font-size:14px;gap:6px}
+ tucha-flight{position:relative;width:min(100vw,480px);max-width:none;inset:auto;height:min(89vw,425px);margin:0;align-self:stretch;left:50%;transform:translateX(-50%);flex-shrink:0}
+ .air-model{inset:-2% 0 9%}
+ .air-buttons{bottom:0;right:max(4%,calc((100% - 100vw)/2 + 19px))}
+ .flight-home .slides{bottom:1px;left:1%;transform:none}
+ .flight-home .slides .round{width:34px;height:34px}
+ .air-buttons button{min-height:35px;font-size:12px}.air-buttons .turn svg{width:27px}.flypause{width:35px}
+ body:has(.flight-home) .quick{margin-top:22px}
+}
+@media(min-width:468px) and (max-width:760px){tucha-flight{margin-inline:0}.air-buttons{right:4%}.flight-home .slides{left:5%}}
+@media(max-width:360px){.to-world .ico{display:none}.flylinks{gap:10px}.flylinks .btn{padding-inline:13px;font-size:13px}.flight-home .slides .round{width:30px;height:30px}.air-buttons .turn{padding:0 9px}.air-buttons{gap:5px}}
+@media(prefers-reduced-motion:no-preference){
+ .aircopy{animation:landCopy .69s cubic-bezier(.19,.8,.29,1) both}
+ .air-model{animation:landFlight .91s cubic-bezier(.19,.8,.29,1) both}
+ @keyframes landCopy{from{transform:translateY(12px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes landFlight{from{transform:translate3d(8%,-2%,0) rotate(-3deg);opacity:.1}to{transform:none;opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.air-model canvas{user-select:none;touch-action:pan-y pinch-zoom}
+tucha-flight:not(.live) .air-model{cursor:default;pointer-events:none}

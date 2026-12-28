@@ -5,7 +5,31 @@ const slideData=[
  ['ТУЧА Архитектура','Соберите свой<br><em>набор услуг</em>','Маркировка новой партии, хранение на складе или доставка покупателям? Объедините всё в одной заявке.',btn('builder','Открыть конструктор'),'team.png','Проводники в мире ТУЧИ']
 ];
 let slide=0;
+function flightHome(){
+ const controls=`<div class="slides">${ib('prev','Предыдущий сюжет','left')}${slideData.map((s,i)=>`<button aria-label="${s[0]}" aria-pressed="${slide===i}" data-act="slide:${i}"><i></i></button>`).join('')}${ib('next','Следующий сюжет','right')}</div>`;
+ return `<div class="flight-home slide-0" aria-label="Мир ТУЧИ">
+ <div class="airfield" aria-hidden="true">
+ <div class="cumulus c1"></div><div class="cumulus c2"></div><div class="cumulus c3"></div>
+ <svg class="sky-route" viewBox="0 0 1450 770" preserveAspectRatio="none" fill="none">
+ <path d="M470 621C654 604 893 368 797 314C734 280 672 419 833 469C1077 545 1278 353 1514 171" stroke="white" opacity=".92" stroke-linecap="round" stroke-dasharray="6.5 10" stroke-width="2.8"/>
+ <circle cx="470" cy="621" r="11" fill="#ffffff77"/><circle cx="470" cy="621" r="6" fill="#ff8600"/>
+ </svg></div>
+ <div class="aircopy">
+ <h1>Построй свой<br>мир с <span>ТУЧЕЙ</span></h1>
+ <p>Покупайте в Лавке, открывайте новые бренды на Витрине и выбирайте услуги для своего бизнеса.</p>
+ <div class="flylinks">${btn('guide','Выбрать услуги','primary')}<a class="to-world" href="#world"><span class="world-faces">${asset('duo.png','Тучка и Тучинский')}</span>Новый мир ${ic('up',17)}</a></div>
+ </div>
+ <tucha-flight>
+ <div class="air-model" tabindex="0" role="group" aria-label="Тучка за штурвалом самолёта ТУЧИ. Поверните самолёт пальцем, мышью или стрелками на клавиатуре.">${asset('flight.webp','Тучка за штурвалом самолёта с посылками','air-poster')}</div>
+ <div class="air-buttons">
+ <button type="button" class="turn" data-turn aria-label="Повернуть самолёт" title="Повернуть самолёт"><svg width="35" height="22" viewBox="0 0 37 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18C7 18 2 14 2 11Q2 4 18 4Q35 4 35 11C35 13 32 15 28 16M14 14l5 4-5 3"/></svg>360°</button>
+ <button type="button" class="flypause" data-pausefly aria-label="Приостановить анимацию"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path class="pp" d="M5 3h3.5v14H5zM12 3h3.5v14H12z"/><path class="pl" d="M5 2L17 10 5 18Z"/></svg></button>
+ </div>
+ </tucha-flight>${controls}</div>`
+}
 function hero(){
+ if(slide===0)return flightHome();
+
  const [tag,title,body,ctas,img,alt]=slideData[slide];
  return `<div class="hero slide-${slide}" aria-roledescription="Карусель" aria-label="Знакомство с ТУЧЕЙ">
  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -26,7 +50,7 @@ function introPage(){
 }
 let heroTouch=null;
 document.addEventListener('touchstart',event=>{
- heroTouch=event.touches.length===1 && event.target.closest('#hero') && !event.target.closest('button,a') ? event.touches[0] : null;
+ heroTouch=event.touches.length===1 && event.target.closest('#hero') && !event.target.closest('button,a,tucha-flight') ? event.touches[0] : null;
 },{passive:true});
 document.addEventListener('touchcancel',()=>{heroTouch=null},{passive:true});
 document.addEventListener('touchend',event=>{
